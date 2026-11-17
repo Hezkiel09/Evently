@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Verified
@@ -28,12 +29,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.evently.R
 import com.example.evently.features.attendance.data.CertificateRecord
 import com.example.evently.features.attendance.data.dummyCertificate
 
@@ -454,7 +457,14 @@ private fun ActionButtons() {
                 shape = RoundedCornerShape(12.dp),
                 border = androidx.compose.foundation.BorderStroke(1.dp, DividerColor)
             ) {
-                Text("🔗  Share", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+                Icon(
+                    Icons.Filled.Share,
+                    contentDescription = "Share",
+                    tint = TextDark,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Share", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             }
             OutlinedButton(
                 onClick = { },
@@ -464,7 +474,14 @@ private fun ActionButtons() {
                 shape = RoundedCornerShape(12.dp),
                 border = androidx.compose.foundation.BorderStroke(1.dp, DividerColor)
             ) {
-                Text("in  Add to LinkedIn", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_linkedin),
+                    contentDescription = "LinkedIn",
+                    tint = Color.Unspecified,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Add to LinkedIn", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
             }
         }
     }
