@@ -1,5 +1,8 @@
 package com.example.evently.features.attendance.data
 
+import androidx.annotation.DrawableRes
+import com.example.evently.R
+
 // ─── Enum ────────────────────────────────────────────────────────────────────
 
 enum class AttendanceCategory { CAMPUS, SEMINAR, FESTIVAL }
@@ -12,16 +15,16 @@ enum class CertificateStatus { READY_TO_CLAIM, ISSUED }
 data class AttendanceRecord(
     val id: String,
     val eventName: String,
-    val organizerLabel: String,       // e.g. "STUDENT SENATE", "ACADEMY", "UKM ARTS"
+    val organizerLabel: String,
     val attendanceCategory: AttendanceCategory,
     val eventCategory: EventCategory,
     val status: AttendanceStatus,
     val date: String,
     val location: String,
     val certificateStatus: CertificateStatus?,
-    val codeOrSeat: String,           // e.g. "#NCLS-2025", "READY TO CLAIM", "SEAT A-14 • LVL 2"
+    val codeOrSeat: String,
     val hasCertificateReadyPill: Boolean = false,
-    val imageDescription: String = ""
+    @DrawableRes val imageRes: Int
 )
 
 data class CertificateRecord(
@@ -55,7 +58,7 @@ val dummyAttendanceList = listOf(
         certificateStatus = null,
         codeOrSeat = "#NCLS-2025",
         hasCertificateReadyPill = false,
-        imageDescription = "Campus auditorium stage"
+        imageRes = R.drawable.img_event_campus
     ),
     AttendanceRecord(
         id = "2",
@@ -69,7 +72,7 @@ val dummyAttendanceList = listOf(
         certificateStatus = CertificateStatus.READY_TO_CLAIM,
         codeOrSeat = "READY TO CLAIM",
         hasCertificateReadyPill = true,
-        imageDescription = "Research seminar session"
+        imageRes = R.drawable.img_event_seminar
     ),
     AttendanceRecord(
         id = "3",
@@ -83,7 +86,7 @@ val dummyAttendanceList = listOf(
         certificateStatus = CertificateStatus.ISSUED,
         codeOrSeat = "SEAT A-14 • LVL 2",
         hasCertificateReadyPill = false,
-        imageDescription = "Arts festival stage"
+        imageRes = R.drawable.img_event_festival
     )
 )
 
@@ -102,4 +105,3 @@ val dummyCertificate = CertificateRecord(
     councilPresidentName = "Marcus Vance",
     councilPresidentTitle = "Student Council President"
 )
-

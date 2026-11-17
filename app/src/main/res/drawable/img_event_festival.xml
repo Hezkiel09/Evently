@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Background gradient effect -->
+    <path android:fillColor="#4C1D95" android:pathData="M0,0h200v200H0z"/>
+    <path android:fillColor="#6D28D9" android:pathData="M0,100h200v100H0z"/>
+    <!-- Musical note -->
+    <path android:fillColor="#F97316" android:pathData="M80,50v80 A15,15 0 1,1 65,120 V60L130,45v80 A15,15 0 1,1 115,115 V55Z"/>
+    <path android:fillColor="#FB923C" android:pathData="M80,50L130,45v10L80,60z"/>
+    <!-- Stage lights -->
+    <path android:fillColor="#FBBF24" android:pathData="M30,20l10,30l-20,0z" android:fillAlpha="0.6"/>
+    <path android:fillColor="#FBBF24" android:pathData="M170,20l10,30l-20,0z" android:fillAlpha="0.6"/>
+    <!-- Stars/sparkles -->
+    <path android:fillColor="#FDE68A" android:pathData="M150,80l2,4l4,1l-3,3l1,4l-4,-2l-4,2l1,-4l-3,-3l4,-1z"/>
+    <path android:fillColor="#FDE68A" android:pathData="M40,65l2,4l4,1l-3,3l1,4l-4,-2l-4,2l1,-4l-3,-3l4,-1z"/>
+</vector>

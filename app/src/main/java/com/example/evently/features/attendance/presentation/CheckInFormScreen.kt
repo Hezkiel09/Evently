@@ -1,5 +1,6 @@
 package com.example.evently.features.attendance.presentation
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,8 +11,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Schedule
@@ -24,11 +23,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.evently.R
 
 // ─── Colors ──────────────────────────────────────────────────────────────────
 
@@ -47,19 +48,16 @@ private val OrangeLightBg = Color(0xFFFFF7ED)
 
 @Composable
 fun CheckInFormScreen(
-    onNavigateBack: () -> Unit = {}
+    modifier: Modifier = Modifier,
+    onNavigateBack: () -> Unit = {},
+    onSubmitSuccess: () -> Unit = {}
 ) {
     var eventCode by remember { mutableStateOf("CMP-9041") }
     var codeApplied by remember { mutableStateOf(true) }
 
     Scaffold(
-        containerColor = Color(0xFFF9FAFB),
-        bottomBar = {
-            EventlyBottomBar(
-                selected = BottomNavDestination.TICKET,
-                onItemSelected = {}
-            )
-        }
+        modifier = modifier,
+        containerColor = Color(0xFFF9FAFB)
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -87,12 +85,7 @@ fun CheckInFormScreen(
                         .padding(horizontal = 12.dp, vertical = 5.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(7.dp)
-                            .clip(CircleShape)
-                            .background(GreenBadge)
-                    )
+                    Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(GreenBadge))
                     Spacer(modifier = Modifier.width(5.dp))
                     Text("LIVE CHECK-IN NODE", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = GreenBadge, letterSpacing = 0.5.sp)
                 }
@@ -123,7 +116,7 @@ fun CheckInFormScreen(
             // ── Submit Button
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
                 Button(
-                    onClick = { },
+                    onClick = onSubmitSuccess,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp),
@@ -148,12 +141,10 @@ fun CheckInFormScreen(
                     Text("⚡", fontSize = 10.sp)
                     Spacer(modifier = Modifier.width(4.dp))
                     Text("INSTANT CERTIFICATE ISSUANCE", fontSize = 10.sp, color = TextGray, letterSpacing = 0.5.sp)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("⚡", fontSize = 10.sp)
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }
@@ -182,7 +173,7 @@ private fun CheckInTopBar(onNavigateBack: () -> Unit) {
             Icon(Icons.Filled.ArrowBack, contentDescription = "Back", tint = TextDark, modifier = Modifier.size(20.dp))
         }
 
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -198,30 +189,44 @@ private fun CheckInTopBar(onNavigateBack: () -> Unit) {
             Text("Claim Certificate & Check-In", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextDark)
         }
 
+        // Evently Logo on top right for consistent branding
+        Image(
+            painter = painterResource(id = R.drawable.ic_evently_logo),
+            contentDescription = "Evently Logo",
+            modifier = Modifier
+                .size(32.dp)
+                .clip(CircleShape),
+            contentScale = ContentScale.Crop
+        )
+
+        Spacer(modifier = Modifier.width(8.dp))
+
         // Notification with orange dot
-        Box(modifier = Modifier.size(36.dp)) {
+        Box(modifier = Modifier.size(34.dp)) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(34.dp)
                     .clip(CircleShape)
                     .border(1.dp, DividerColor, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Filled.Notifications, contentDescription = "Notifications", tint = TextGray, modifier = Modifier.size(18.dp))
+                Icon(Icons.Filled.Notifications, contentDescription = "Notifications", tint = TextGray, modifier = Modifier.size(17.dp))
             }
             Box(
                 modifier = Modifier
-                    .size(8.dp)
+                    .size(7.dp)
                     .clip(CircleShape)
                     .background(OrangeMain)
                     .align(Alignment.TopEnd)
             )
         }
+
         Spacer(modifier = Modifier.width(8.dp))
+
         // Avatar "AM"
         Box(
             modifier = Modifier
-                .size(36.dp)
+                .size(34.dp)
                 .clip(CircleShape)
                 .background(OrangeMain),
             contentAlignment = Alignment.Center
@@ -277,7 +282,6 @@ private fun EventCodeForm(
     onApply: () -> Unit
 ) {
     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-        // Label + Required badge
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -302,7 +306,6 @@ private fun EventCodeForm(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Input field with inline APPLY button
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -314,10 +317,23 @@ private fun EventCodeForm(
         ) {
             Text("🎫", fontSize = 16.sp)
             Spacer(modifier = Modifier.width(8.dp))
-            BasicEventCodeField(
+            TextField(
                 value = eventCode,
                 onValueChange = onCodeChange,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    disabledIndicatorColor = Color.Transparent
+                ),
+                textStyle = LocalTextStyle.current.copy(
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextDark
+                )
             )
             Spacer(modifier = Modifier.width(8.dp))
             Button(
@@ -344,28 +360,6 @@ private fun EventCodeForm(
     }
 }
 
-@Composable
-private fun BasicEventCodeField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    TextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier,
-        singleLine = true,
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = Color.Transparent,
-            unfocusedContainerColor = Color.Transparent,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-            disabledIndicatorColor = Color.Transparent
-        ),
-        textStyle = LocalTextStyle.current.copy(
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            color = TextDark
-        )
-    )
-}
-
 // ─── Verified Event Card ──────────────────────────────────────────────────────
 
 @Composable
@@ -379,19 +373,13 @@ private fun VerifiedEventCard(code: String) {
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
-            // Status row
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(7.dp)
-                            .clip(CircleShape)
-                            .background(GreenBadge)
-                    )
+                    Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(GreenBadge))
                     Spacer(modifier = Modifier.width(5.dp))
                     Text("EVENT VERIFIED", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = GreenBadge, letterSpacing = 0.5.sp)
                 }
@@ -405,19 +393,32 @@ private fun VerifiedEventCard(code: String) {
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-            Text("National Campus Leadership Summit 2025", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = TextDark)
-            Text("Department of Student Affairs • Annual Session", fontSize = 12.sp, color = TextGray, modifier = Modifier.padding(top = 2.dp))
+            // Event details with image thumbnail
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Image(
+                    painter = painterResource(id = R.drawable.img_event_campus),
+                    contentDescription = "Event Thumbnail",
+                    modifier = Modifier
+                        .size(64.dp)
+                        .clip(RoundedCornerShape(10.dp)),
+                    contentScale = ContentScale.Crop
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("National Campus Leadership Summit 2025", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = TextDark)
+                    Text("Department of Student Affairs • Annual Session", fontSize = 12.sp, color = TextGray, modifier = Modifier.padding(top = 2.dp))
+                }
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Info boxes
+            // Info boxes (Location & Schedule)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                // Location
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -433,7 +434,6 @@ private fun VerifiedEventCard(code: String) {
                     }
                     Text("Graha Mahasiswa", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextDark, modifier = Modifier.padding(top = 4.dp))
                 }
-                // Schedule
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -493,7 +493,6 @@ private fun StudentProfileCard() {
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Avatar with green online dot
             Box(modifier = Modifier.size(50.dp)) {
                 Box(
                     modifier = Modifier
@@ -512,12 +511,7 @@ private fun StudentProfileCard() {
                         .align(Alignment.BottomEnd),
                     contentAlignment = Alignment.Center
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(10.dp)
-                            .clip(CircleShape)
-                            .background(GreenBadge)
-                    )
+                    Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(GreenBadge))
                 }
             }
 
@@ -532,7 +526,6 @@ private fun StudentProfileCard() {
                 Text("Faculty of Computer Science", fontSize = 12.sp, color = TextGray, modifier = Modifier.padding(top = 2.dp))
             }
 
-            // Verified pill
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50.dp))
@@ -541,12 +534,7 @@ private fun StudentProfileCard() {
                     .padding(horizontal = 10.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(6.dp)
-                        .clip(CircleShape)
-                        .background(GreenBadge)
-                )
+                Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(GreenBadge))
                 Spacer(modifier = Modifier.width(4.dp))
                 Text("VERIFIED", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = GreenBadge, letterSpacing = 0.5.sp)
             }
@@ -563,4 +551,3 @@ fun CheckInFormScreenPreview() {
         CheckInFormScreen()
     }
 }
-

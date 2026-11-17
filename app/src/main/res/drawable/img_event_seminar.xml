@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Background -->
+    <path android:fillColor="#134E4A" android:pathData="M0,0h200v200H0z"/>
+    <!-- Book shape -->
+    <path android:fillColor="#0D9488" android:pathData="M40,60 L100,50 L160,60 L160,160 L100,150 L40,160 Z"/>
+    <path android:fillColor="#14B8A6" android:pathData="M100,50 L100,150"/>
+    <path android:fillColor="#5EEAD4" android:pathData="M98,50h4v100h-4z"/>
+    <!-- Lines on book -->
+    <path android:fillColor="#99F6E4" android:pathData="M55,80h35v3H55z"/>
+    <path android:fillColor="#99F6E4" android:pathData="M55,95h30v3H55z"/>
+    <path android:fillColor="#99F6E4" android:pathData="M55,110h25v3H55z"/>
+    <path android:fillColor="#99F6E4" android:pathData="M110,80h35v3h-35z"/>
+    <path android:fillColor="#99F6E4" android:pathData="M110,95h30v3h-30z"/>
+    <path android:fillColor="#99F6E4" android:pathData="M110,110h25v3h-25z"/>
+    <!-- Pen icon -->
+    <path android:fillColor="#F97316" android:pathData="M145,30l15,15l-60,60l-20,5l5,-20z"/>
+</vector>
