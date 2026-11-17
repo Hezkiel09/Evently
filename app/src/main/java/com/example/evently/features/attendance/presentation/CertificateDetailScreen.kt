@@ -1,6 +1,5 @@
 package com.example.evently.features.attendance.presentation
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,7 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
@@ -29,15 +28,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.evently.R
 import com.example.evently.features.attendance.data.CertificateRecord
 import com.example.evently.features.attendance.data.dummyCertificate
 
@@ -62,71 +58,107 @@ fun CertificateDetailScreen(
 ) {
     val cert = dummyCertificate
 
-    Scaffold(
-        modifier = modifier,
-        containerColor = Color.White,
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-        ) {
-            // ── Top Bar
-            CertDetailTopBar(onNavigateBack = onNavigateBack)
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color.White)
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = 16.dp)
+    ) {
+        // ── Top Bar
+        CertDetailTopBar(onNavigateBack = onNavigateBack)
 
-            // ── Status + Header
-            Spacer(modifier = Modifier.height(8.dp))
+        // ── Status + Header
+        Spacer(modifier = Modifier.height(4.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50.dp))
+                    .background(GreenLight)
+                    .border(1.dp, GreenBadge.copy(alpha = 0.3f), RoundedCornerShape(50.dp))
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier.clip(RoundedCornerShape(50.dp)).background(GreenLight).border(1.dp, GreenBadge.copy(alpha = 0.3f), RoundedCornerShape(50.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(GreenBadge))
-                    Spacer(modifier = Modifier.width(5.dp))
-                    Text("CREDENTIAL READY", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = GreenBadge, letterSpacing = 0.5.sp)
-                }
-                Text(cert.verifiedYear, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = TextGray)
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-            Text("National Campus Leadership\nSummit 2026", modifier = Modifier.padding(horizontal = 16.dp), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark, lineHeight = 28.sp)
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(modifier = Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.CalendarMonth, contentDescription = null, tint = TextGray, modifier = Modifier.size(14.dp))
+                Box(
+                    modifier = Modifier
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(GreenBadge)
+                )
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("October 16, 2026", fontSize = 13.sp, color = TextGray)
+                Text(
+                    "CREDENTIAL READY",
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = GreenBadge,
+                    letterSpacing = 0.5.sp
+                )
             }
-            Spacer(modifier = Modifier.height(4.dp))
-            Row(modifier = Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.LocationOn, contentDescription = null, tint = TextGray, modifier = Modifier.size(14.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text("Auditorium Algoritma FILKOM, Brawijaya University", fontSize = 13.sp, color = TextGray)
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // ── Certificate Preview Card
-            CertificatePreviewCard(cert = cert)
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // ── Credential Details Section
-            Text("Credential Details", modifier = Modifier.padding(horizontal = 16.dp), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TextDark)
-            Spacer(modifier = Modifier.height(10.dp))
-            CredentialDetailsCard(cert = cert)
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // ── Action Buttons
-            ActionButtons()
-            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                cert.verifiedYear,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = TextGray
+            )
         }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            "National Campus Leadership\nSummit 2026",
+            modifier = Modifier.padding(horizontal = 16.dp),
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextDark,
+            lineHeight = 26.sp
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(Icons.Filled.CalendarMonth, contentDescription = null, tint = TextGray, modifier = Modifier.size(14.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text("October 16, 2026", fontSize = 12.sp, color = TextGray)
+        }
+        Spacer(modifier = Modifier.height(3.dp))
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(Icons.Filled.LocationOn, contentDescription = null, tint = TextGray, modifier = Modifier.size(14.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text("Auditorium Algoritma FILKOM, Brawijaya University", fontSize = 12.sp, color = TextGray)
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // ── Certificate Preview Card
+        CertificatePreviewCard(cert = cert)
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        // ── Credential Details Section
+        Text(
+            "Credential Details",
+            modifier = Modifier.padding(horizontal = 16.dp),
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextDark
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        CredentialDetailsCard(cert = cert)
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        // ── Action Buttons
+        ActionButtons()
     }
 }
 
@@ -135,19 +167,37 @@ fun CertificateDetailScreen(
 @Composable
 private fun CertDetailTopBar(onNavigateBack: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            modifier = Modifier.size(38.dp).clip(CircleShape).border(1.dp, DividerColor, CircleShape).clickable { onNavigateBack() },
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .border(1.dp, DividerColor, CircleShape)
+                .clickable { onNavigateBack() },
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Filled.ArrowBack, contentDescription = "Back", tint = TextDark, modifier = Modifier.size(20.dp))
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = "Back",
+                tint = TextDark,
+                modifier = Modifier.size(18.dp)
+            )
         }
-        Text("Event Details", modifier = Modifier.weight(1f), textAlign = TextAlign.Center, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+        Text(
+            "Event Details",
+            modifier = Modifier.weight(1f),
+            textAlign = TextAlign.Center,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextDark
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Filled.Bookmark, contentDescription = "Bookmark", tint = TextGray, modifier = Modifier.size(22.dp))
-            Icon(Icons.Filled.MoreVert, contentDescription = "More", tint = TextGray, modifier = Modifier.size(22.dp))
+            Icon(Icons.Filled.Bookmark, contentDescription = "Bookmark", tint = TextGray, modifier = Modifier.size(20.dp))
+            Icon(Icons.Filled.MoreVert, contentDescription = "More", tint = TextGray, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -157,83 +207,110 @@ private fun CertDetailTopBar(onNavigateBack: () -> Unit) {
 @Composable
 private fun CertificatePreviewCard(cert: CertificateRecord) {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = CreamBg),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Header row
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
-                        modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(OrangeLightBg),
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(OrangeLightBg),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Filled.School, contentDescription = null, tint = OrangeMain, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Filled.School, contentDescription = null, tint = OrangeMain, modifier = Modifier.size(18.dp))
                     }
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Column {
-                        Text("OFFICIAL CAMPUS CREDENTIAL", fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, color = OrangeMain, letterSpacing = 0.5.sp)
-                        Text("Evently Academic Ledger", fontSize = 10.sp, color = TextGray)
+                        Text("OFFICIAL CAMPUS CREDENTIAL", fontSize = 8.sp, fontWeight = FontWeight.ExtraBold, color = OrangeMain, letterSpacing = 0.5.sp)
+                        Text("Evently Academic Ledger", fontSize = 9.sp, color = TextGray)
                     }
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(cert.issueDate, fontSize = 10.sp, color = TextGray, fontWeight = FontWeight.SemiBold)
+                    Text(cert.issueDate, fontSize = 9.sp, color = TextGray, fontWeight = FontWeight.SemiBold)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(GreenBadge))
+                        Box(modifier = Modifier.size(5.dp).clip(CircleShape).background(GreenBadge))
                         Spacer(modifier = Modifier.width(3.dp))
-                        Text("ISSUED", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = GreenBadge)
+                        Text("ISSUED", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = GreenBadge)
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             // Certificate title badge
             Box(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(CreamBorder.copy(alpha = 0.4f)).border(1.dp, CreamBorder, RoundedCornerShape(8.dp)).padding(vertical = 10.dp, horizontal = 8.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(CreamBorder.copy(alpha = 0.4f))
+                    .border(1.dp, CreamBorder, RoundedCornerShape(8.dp))
+                    .padding(vertical = 8.dp, horizontal = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text("CERTIFICATE OF ATTENDANCE\n& LEADERSHIP EXCELLENCE", textAlign = TextAlign.Center, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF78350F), letterSpacing = 0.5.sp, lineHeight = 16.sp)
+                Text(
+                    "CERTIFICATE OF ATTENDANCE\n& LEADERSHIP EXCELLENCE",
+                    textAlign = TextAlign.Center,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF78350F),
+                    letterSpacing = 0.5.sp,
+                    lineHeight = 15.sp
+                )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-            Text("This acknowledges that", fontSize = 12.sp, color = TextGray, fontStyle = FontStyle.Italic)
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(cert.recipientName, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = TextDark)
-            Text("NIM: ${cert.nim}", fontSize = 12.sp, color = TextGray, modifier = Modifier.padding(top = 2.dp))
-
             Spacer(modifier = Modifier.height(10.dp))
+            Text("This acknowledges that", fontSize = 11.sp, color = TextGray, fontStyle = FontStyle.Italic)
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(cert.recipientName, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = TextDark)
+            Text("NIM: ${cert.nim}", fontSize = 11.sp, color = TextGray, modifier = Modifier.padding(top = 1.dp))
+
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 "has actively participated in and successfully\ncompleted the university leadership curriculum\nfor the National Campus Leadership Summit\n2025.",
-                textAlign = TextAlign.Center, fontSize = 12.sp, color = Color(0xFF374151), lineHeight = 18.sp
+                textAlign = TextAlign.Center,
+                fontSize = 11.sp,
+                color = Color(0xFF374151),
+                lineHeight = 16.sp
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             HorizontalDivider(color = CreamBorder)
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             // Signatures
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("E. Rostova", fontSize = 14.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = TextDark)
+                    Text("E. Rostova", fontSize = 13.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = TextDark)
                     Spacer(modifier = Modifier.height(2.dp))
-                    HorizontalDivider(modifier = Modifier.width(100.dp), color = Color(0xFF9CA3AF))
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(cert.deanName, fontSize = 10.sp, color = TextGray)
-                    Text(cert.deanTitle, fontSize = 9.sp, color = TextGray)
+                    HorizontalDivider(modifier = Modifier.width(90.dp), color = Color(0xFF9CA3AF))
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(cert.deanName, fontSize = 9.sp, color = TextGray)
+                    Text(cert.deanTitle, fontSize = 8.sp, color = TextGray)
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Marcus Vance", fontSize = 14.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = TextDark)
+                    Text("Marcus Vance", fontSize = 13.sp, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic, color = TextDark)
                     Spacer(modifier = Modifier.height(2.dp))
-                    HorizontalDivider(modifier = Modifier.width(100.dp), color = Color(0xFF9CA3AF))
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(cert.councilPresidentName, fontSize = 10.sp, color = TextGray)
-                    Text(cert.councilPresidentTitle, fontSize = 9.sp, color = TextGray)
+                    HorizontalDivider(modifier = Modifier.width(90.dp), color = Color(0xFF9CA3AF))
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(cert.councilPresidentName, fontSize = 9.sp, color = TextGray)
+                    Text(cert.councilPresidentTitle, fontSize = 8.sp, color = TextGray)
                 }
             }
         }
@@ -245,52 +322,65 @@ private fun CertificatePreviewCard(cert: CertificateRecord) {
 @Composable
 private fun CredentialDetailsCard(cert: CertificateRecord) {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp)
     ) {
         Column(modifier = Modifier.padding(4.dp)) {
             CredentialDetailRow(
-                label = "Event Name", value = cert.eventName,
+                label = "Event Name",
+                value = cert.eventName,
                 leadingContent = { DetailIcon(Icons.Filled.CalendarMonth) },
-                trailingContent = { Icon(Icons.Filled.Check, contentDescription = null, tint = GreenBadge, modifier = Modifier.size(20.dp)) }
+                trailingContent = { Icon(Icons.Filled.Check, contentDescription = null, tint = GreenBadge, modifier = Modifier.size(18.dp)) }
             )
             HorizontalDivider(color = DividerColor, modifier = Modifier.padding(horizontal = 12.dp))
 
             CredentialDetailRow(
-                label = "Attendance Log", value = cert.attendanceLog,
+                label = "Attendance Log",
+                value = cert.attendanceLog,
                 leadingContent = { DetailIcon(Icons.Filled.Timer) },
                 trailingContent = {
-                    Box(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, GreenBadge, RoundedCornerShape(50.dp)).padding(horizontal = 10.dp, vertical = 4.dp)) {
-                        Text("Valid SKP", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = GreenBadge)
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50.dp))
+                            .border(1.dp, GreenBadge, RoundedCornerShape(50.dp))
+                            .padding(horizontal = 8.dp, vertical = 3.dp)
+                    ) {
+                        Text("Valid SKP", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = GreenBadge)
                     }
                 }
             )
             HorizontalDivider(color = DividerColor, modifier = Modifier.padding(horizontal = 12.dp))
 
             CredentialDetailRow(
-                label = "Certificate ID", value = cert.certificateId,
+                label = "Certificate ID",
+                value = cert.certificateId,
                 leadingContent = { DetailIcon(Icons.Outlined.Badge) },
                 trailingContent = {
                     OutlinedButton(
-                        onClick = { }, shape = RoundedCornerShape(50.dp),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                        onClick = { },
+                        shape = RoundedCornerShape(50.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, OrangeMain),
-                        modifier = Modifier.height(30.dp)
+                        modifier = Modifier.height(28.dp)
                     ) {
-                        Icon(Icons.Filled.ContentCopy, contentDescription = null, tint = OrangeMain, modifier = Modifier.size(12.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("Copy", fontSize = 11.sp, color = OrangeMain, fontWeight = FontWeight.SemiBold)
+                        Icon(Icons.Filled.ContentCopy, contentDescription = null, tint = OrangeMain, modifier = Modifier.size(11.dp))
+                        Spacer(modifier = Modifier.width(3.dp))
+                        Text("Copy", fontSize = 10.sp, color = OrangeMain, fontWeight = FontWeight.SemiBold)
                     }
                 }
             )
             HorizontalDivider(color = DividerColor, modifier = Modifier.padding(horizontal = 12.dp))
 
             CredentialDetailRow(
-                label = "Verification Status", value = cert.verificationStatus, valueColor = GreenBadge,
+                label = "Verification Status",
+                value = cert.verificationStatus,
+                valueColor = GreenBadge,
                 leadingContent = { DetailIcon(Icons.Filled.Shield) },
-                trailingContent = { Icon(Icons.Filled.Verified, contentDescription = null, tint = GreenBadge, modifier = Modifier.size(22.dp)) }
+                trailingContent = { Icon(Icons.Filled.Verified, contentDescription = null, tint = GreenBadge, modifier = Modifier.size(20.dp)) }
             )
         }
     }
@@ -299,27 +389,35 @@ private fun CredentialDetailsCard(cert: CertificateRecord) {
 @Composable
 private fun DetailIcon(icon: androidx.compose.ui.graphics.vector.ImageVector) {
     Box(
-        modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFFF3F4F6)),
+        modifier = Modifier
+            .size(30.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color(0xFFF3F4F6)),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = null, tint = TextGray, modifier = Modifier.size(16.dp))
+        Icon(icon, contentDescription = null, tint = TextGray, modifier = Modifier.size(15.dp))
     }
 }
 
 @Composable
 private fun CredentialDetailRow(
-    label: String, value: String, valueColor: Color = Color(0xFF111827),
-    leadingContent: @Composable () -> Unit, trailingContent: @Composable () -> Unit
+    label: String,
+    value: String,
+    valueColor: Color = Color(0xFF111827),
+    leadingContent: @Composable () -> Unit,
+    trailingContent: @Composable () -> Unit
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         leadingContent()
         Spacer(modifier = Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(label, fontSize = 11.sp, color = TextGray)
-            Text(value, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = valueColor)
+            Text(label, fontSize = 10.sp, color = TextGray)
+            Text(value, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = valueColor)
         }
         Spacer(modifier = Modifier.width(8.dp))
         trailingContent()
@@ -332,23 +430,42 @@ private fun CredentialDetailRow(
 private fun ActionButtons() {
     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
         Button(
-            onClick = { }, modifier = Modifier.fillMaxWidth().height(52.dp),
-            shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = OrangeMain)
+            onClick = { },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp),
+            shape = RoundedCornerShape(12.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = OrangeMain)
         ) {
-            Icon(Icons.Filled.Download, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Download Certificate", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Icon(Icons.Filled.Download, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text("Download Certificate", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
         }
-        Spacer(modifier = Modifier.height(10.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             OutlinedButton(
-                onClick = { }, modifier = Modifier.weight(1f).height(48.dp),
-                shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, DividerColor)
-            ) { Text("🔗  Share", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextDark) }
+                onClick = { },
+                modifier = Modifier
+                    .weight(1f)
+                    .height(44.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = androidx.compose.foundation.BorderStroke(1.dp, DividerColor)
+            ) {
+                Text("🔗  Share", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+            }
             OutlinedButton(
-                onClick = { }, modifier = Modifier.weight(1f).height(48.dp),
-                shape = RoundedCornerShape(14.dp), border = androidx.compose.foundation.BorderStroke(1.dp, DividerColor)
-            ) { Text("in  Add to LinkedIn", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextDark) }
+                onClick = { },
+                modifier = Modifier
+                    .weight(1f)
+                    .height(44.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = androidx.compose.foundation.BorderStroke(1.dp, DividerColor)
+            ) {
+                Text("in  Add to LinkedIn", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+            }
         }
     }
 }
@@ -358,5 +475,7 @@ private fun ActionButtons() {
 @Preview(showBackground = true)
 @Composable
 fun CertificateDetailScreenPreview() {
-    MaterialTheme { CertificateDetailScreen() }
+    MaterialTheme {
+        CertificateDetailScreen()
+    }
 }

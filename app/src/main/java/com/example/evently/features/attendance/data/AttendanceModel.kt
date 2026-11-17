@@ -6,7 +6,7 @@ import com.example.evently.R
 // ─── Enum ────────────────────────────────────────────────────────────────────
 
 enum class AttendanceCategory { CAMPUS, SEMINAR, FESTIVAL }
-enum class EventCategory { LEADERSHIP, ACADEMIC, UKM_ARTS }
+enum class EventCategory { LEADERSHIP, ACADEMIC, UKM_ARTS, COMPETITION }
 enum class AttendanceStatus { ATTENDED }
 enum class CertificateStatus { READY_TO_CLAIM, ISSUED }
 
@@ -24,7 +24,7 @@ data class AttendanceRecord(
     val certificateStatus: CertificateStatus?,
     val codeOrSeat: String,
     val hasCertificateReadyPill: Boolean = false,
-    @DrawableRes val imageRes: Int
+    @param:DrawableRes val imageRes: Int
 )
 
 data class CertificateRecord(
@@ -58,7 +58,7 @@ val dummyAttendanceList = listOf(
         certificateStatus = null,
         codeOrSeat = "#NCLS-2025",
         hasCertificateReadyPill = false,
-        imageRes = R.drawable.img_event_campus
+        imageRes = R.drawable.img_event_leadership
     ),
     AttendanceRecord(
         id = "2",
@@ -72,21 +72,21 @@ val dummyAttendanceList = listOf(
         certificateStatus = CertificateStatus.READY_TO_CLAIM,
         codeOrSeat = "READY TO CLAIM",
         hasCertificateReadyPill = true,
-        imageRes = R.drawable.img_event_seminar
+        imageRes = R.drawable.img_event_academic
     ),
     AttendanceRecord(
         id = "3",
         eventName = "Artropolis 2026",
         organizerLabel = "UKM ARTS",
         attendanceCategory = AttendanceCategory.FESTIVAL,
-        eventCategory = EventCategory.UKM_ARTS,
+        eventCategory = EventCategory.COMPETITION,
         status = AttendanceStatus.ATTENDED,
         date = "Jan 15, 2026",
         location = "Open Amphitheater",
         certificateStatus = CertificateStatus.ISSUED,
         codeOrSeat = "SEAT A-14 • LVL 2",
         hasCertificateReadyPill = false,
-        imageRes = R.drawable.img_event_festival
+        imageRes = R.drawable.img_event_artropolis
     )
 )
 
