@@ -43,4 +43,32 @@ object TimelineTime {
     /** 13:30 — 14:30 */
     fun formatRange(startMinutes: Int, endMinutes: Int): String =
         "${formatMinutes(startMinutes)} — ${formatMinutes(endMinutes)}"
+
+    /** Convert dateMillis + minutes to ISO 8601 string for Supabase timestamptz (e.g. 2026-11-26T13:30:00Z) */
+    fun formatToIso(dateMillis: Long, minutes: Int): String {
+        val totalMillis = startOfDay(dateMillis) + minutes * 60_000L
+        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+        sdf.timeZone = utc
+        return sdf.format(Date(totalMillis))
+    }
+
+    /** Parse ISO 8601 string from Supabase into Pair(dateMillis, startMinutes) */
+    fun parseFromIso(isoString: String): Pair<Long, Int> {
+        if (isoString.isBlank()) return Pair(System.currentTimeMillis(), 0)
+        return try {
+            val clean = isoString.take(19) // "YYYY-MM-DDTHH:mm:ss"
+            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
+            sdf.timeZone = utc
+            val date = sdf.parse(clean) ?: Date()
+            val cal = Calendar.getInstance(utc, Locale.ROOT)
+            cal.time = date
+            val hour = cal.get(Calendar.HOUR_OF_DAY)
+            val minute = cal.get(Calendar.MINUTE)
+            val startMinutes = hour * 60 + minute
+            val dateMillis = startOfDay(date.time)
+            Pair(dateMillis, startMinutes)
+        } catch (e: Exception) {
+            Pair(System.currentTimeMillis(), 0)
+        }
+    }
 }

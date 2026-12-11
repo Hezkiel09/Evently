@@ -2,6 +2,7 @@ package com.example.evently.navigation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,8 +35,10 @@ data class BottomNavItem(
 )
 
 @Composable
-fun BottomNavBar() {
-
+fun BottomNavBar(
+    selectedTab: Int = 0,
+    onTabSelected: (Int) -> Unit = {}
+) {
     val items = listOf(
         BottomNavItem(
             label = "Beranda",
@@ -82,18 +85,17 @@ fun BottomNavBar() {
     ) {
 
         items.forEachIndexed { index, item ->
+            val isActive = index == selectedTab
 
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .height(78.dp)
+                    .clickable { onTabSelected(index) }
                     .padding(vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-
-                val isActive = index == 0
-
                 Icon(
                     imageVector = item.icon,
                     contentDescription = item.label,

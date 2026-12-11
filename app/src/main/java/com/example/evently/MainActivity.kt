@@ -28,6 +28,8 @@ import com.example.evently.features.crudevent.presentation.AddEditViewModel
 import com.example.evently.features.home.presentation.HomeScreen
 import com.example.evently.features.home.presentation.HomeViewModel
 import com.example.evently.features.ticket.presentation.TicketFeatureRoute
+import com.example.evently.presentation.timeline.presentation.navigation.TimelineNavGraph
+import com.example.evently.presentation.timeline.presentation.ui.TimelineViewModel
 
 sealed class Screen(val route: String) {
     object Login : Screen("login")
@@ -37,6 +39,7 @@ sealed class Screen(val route: String) {
     object Home : Screen("home")
     object AddEditEvent : Screen("add_edit_event")
     object Ticket : Screen("ticket")
+    object Schedule : Screen("schedule")
     object AnnouncementFeed : Screen("announcement_feed")
     object AnnouncementDetail : Screen("announcement_detail")
     object AnnouncementForm : Screen("announcement_form")
@@ -52,6 +55,7 @@ class MainActivity : ComponentActivity() {
             val announcementViewModel: AnnouncementViewModel = viewModel()
             val homeViewModel: HomeViewModel = viewModel()
             val addEditViewModel: AddEditViewModel = viewModel()
+            val timelineViewModel: TimelineViewModel = viewModel()
 
             // Debug installs should open Login so Register/Login can be tested repeatedly.
             // Release installs restore Home only when a Supabase session already exists.
@@ -72,12 +76,15 @@ class MainActivity : ComponentActivity() {
                 authNavGraph(navController, authViewModel, homeViewModel)
 
                 // Modul 1 & CRUD Event (Yehezkiel)
-                catalogNavGraph(navController, homeViewModel, addEditViewModel, authViewModel)
+                catalogNavGraph(navController, homeViewModel, addEditViewModel, authViewModel, timelineViewModel)
 
                 // Modul 2: Ticket (Noel)
                 composable(Screen.Ticket.route) {
                     TicketFeatureRoute()
                 }
+
+                // Modul 3: Schedule / Timeline
+                scheduleNavGraph(navController, timelineViewModel)
 
                 // Modul 4: Announcement (Jefry)
                 announcementNavGraph(navController, announcementViewModel)
@@ -152,7 +159,8 @@ fun NavGraphBuilder.catalogNavGraph(
     navController: NavHostController,
     homeViewModel: HomeViewModel,
     addEditViewModel: AddEditViewModel,
-    authViewModel: AuthViewModel
+    authViewModel: AuthViewModel,
+    timelineViewModel: TimelineViewModel
 ) {
     composable(Screen.Home.route) {
         val authState by authViewModel.uiState.collectAsState()
@@ -173,6 +181,10 @@ fun NavGraphBuilder.catalogNavGraph(
                 }
                 navController.navigate(Screen.AddEditEvent.route)
             },
+            onJoinEventClick = { eventUiModel ->
+                timelineViewModel.loadTimelines(eventUiModel.id)
+                navController.navigate(Screen.Schedule.route)
+            },
             onLogoutClick = {
                 authViewModel.signOut {
                     navController.navigate(Screen.Login.route) {
@@ -184,7 +196,7 @@ fun NavGraphBuilder.catalogNavGraph(
                 when (navItem) {
                     EventlyNavItem.HOME, EventlyNavItem.EXPLORE -> {}
                     EventlyNavItem.ANNOUNCEMENT -> {
-                        navController.navigate(Screen.AnnouncementFeed.route) {
+                        navController.navigate(Screen.Schedule.route) {
                             popUpTo(Screen.Home.route) { saveState = true }
                             launchSingleTop = true
                             restoreState = true
@@ -216,6 +228,18 @@ fun NavGraphBuilder.catalogNavGraph(
                 homeViewModel.refreshEvents()
                 navController.popBackStack()
             }
+        )
+    }
+}
+
+// Extension Function untuk Navigasi Modular Fitur Schedule / Timeline
+fun NavGraphBuilder.scheduleNavGraph(
+    navController: NavHostController,
+    viewModel: TimelineViewModel
+) {
+    composable(Screen.Schedule.route) {
+        TimelineNavGraph(
+            viewModel = viewModel
         )
     }
 }
@@ -254,7 +278,13 @@ fun NavGraphBuilder.announcementNavGraph(
                             restoreState = true
                         }
                     }
-                    EventlyNavItem.ANNOUNCEMENT -> {}
+                    EventlyNavItem.ANNOUNCEMENT -> {
+                        navController.navigate(Screen.Schedule.route) {
+                            popUpTo(Screen.Home.route) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                     EventlyNavItem.PROFILE -> {}
                 }
             }

@@ -2,22 +2,17 @@ package com.example.evently.presentation.timeline.data
 
 /**
  * Satu sesi pada timeline event.
- *
- * Waktu memakai konsep "wall clock": [dateMillis] adalah epoch millis pukul 00:00 pada
- * tanggal tersebut yang dibaca sebagai UTC (sama persis dengan nilai yang dikembalikan
- * Material3 DatePicker), sedangkan jam disimpan sebagai menit sejak 00:00 ([startMinutes],
- * [endMinutes]). Semua jam dianggap WIB (Asia/Jakarta), jadi tidak ada konversi zona waktu
- * dan `minSdk 24` tidak butuh core library desugaring.
  */
 data class TimelineItem(
-    val id: Long,
-    val name: String,
-    /** Label diketik bebas (mis. "Workshop"), ditampilkan huruf besar di kartu. */
-    val label: String,
-    val dateMillis: Long,
-    val startMinutes: Int,
-    val endMinutes: Int,
-    val location: String,
+    val id: Long = 0L,
+    val name: String = "",
+    val label: String = "",
+    val dateMillis: Long = 0L,
+    val startMinutes: Int = 0,
+    val endMinutes: Int = 0,
+    val location: String = "",
+    val eventId: Long? = null,
+    val isCompleted: Boolean = false,
 ) {
     val startMillis: Long get() = dateMillis + startMinutes * MILLIS_PER_MINUTE
     val endMillis: Long get() = dateMillis + endMinutes * MILLIS_PER_MINUTE
@@ -25,6 +20,36 @@ data class TimelineItem(
     private companion object {
         const val MILLIS_PER_MINUTE = 60_000L
     }
+}
+
+fun EventTimelineDto.toTimelineItem(): TimelineItem {
+    val (dateMillis, startMin) = TimelineTime.parseFromIso(startTime)
+    val (_, endMin) = TimelineTime.parseFromIso(endTime)
+    return TimelineItem(
+        id = id ?: 0L,
+        name = sessionTitle,
+        label = sessionDescription,
+        dateMillis = dateMillis,
+        startMinutes = startMin,
+        endMinutes = if (endMin > startMin) endMin else startMin + 60,
+        location = "Studio",
+        eventId = eventId,
+        isCompleted = isCompleted
+    )
+}
+
+fun TimelineItem.toDto(targetEventId: Long? = null): EventTimelineDto {
+    val startIso = TimelineTime.formatToIso(dateMillis, startMinutes)
+    val endIso = TimelineTime.formatToIso(dateMillis, endMinutes)
+    return EventTimelineDto(
+        id = if (id > 0) id else null,
+        eventId = targetEventId ?: eventId,
+        sessionTitle = name.trim(),
+        sessionDescription = label.trim(),
+        startTime = startIso,
+        endTime = endIso,
+        isCompleted = isCompleted
+    )
 }
 
 /** Tiga status saja, dihitung dari jam. */

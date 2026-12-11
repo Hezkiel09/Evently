@@ -27,6 +27,7 @@ fun HomeScreen(
     viewModel: HomeViewModel = viewModel(),
     onAddEventClick: () -> Unit = {},
     onEditEventClick: (EventUiModel) -> Unit = {},
+    onJoinEventClick: (EventUiModel) -> Unit = {},
     onLogoutClick: () -> Unit = {},
     onNavItemClick: (EventlyNavItem) -> Unit = {},
     isLoggingOut: Boolean = false,
@@ -107,7 +108,8 @@ fun HomeScreen(
                     userRole = uiState.userRole,
                     onAddEventClick = onAddEventClick,
                     onEditEventClick = onEditEventClick,
-                    onDeleteEventClick = { event -> eventToDelete = event }
+                    onDeleteEventClick = { event -> eventToDelete = event },
+                    onJoinEventClick = onJoinEventClick
                 )
             }
         }

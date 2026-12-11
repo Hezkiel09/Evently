@@ -23,15 +23,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.evently.features.home.presentation.EventUiModel
 
-private val EventlyOrange = Color(0xFFF59E0B)
-
 @Composable
 fun UpComingEventSection(
     events: List<EventUiModel>,
     userRole: String = "student",
     onAddEventClick: () -> Unit,
     onEditEventClick: (EventUiModel) -> Unit = {},
-    onDeleteEventClick: (EventUiModel) -> Unit = {}
+    onDeleteEventClick: (EventUiModel) -> Unit = {},
+    onJoinEventClick: (EventUiModel) -> Unit = {}
 ) {
 
     Column(
@@ -94,7 +93,8 @@ fun UpComingEventSection(
                 event = event,
                 userRole = userRole,
                 onEditClick = { onEditEventClick(event) },
-                onDeleteClick = { onDeleteEventClick(event) }
+                onDeleteClick = { onDeleteEventClick(event) },
+                onJoinClick = { onJoinEventClick(event) }
             )
 
             Spacer(

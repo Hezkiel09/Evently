@@ -25,7 +25,8 @@ fun EventCard(
     event: EventUiModel,
     userRole: String = "student",
     onEditClick: () -> Unit = {},
-    onDeleteClick: () -> Unit = {}
+    onDeleteClick: () -> Unit = {},
+    onJoinClick: () -> Unit = {}
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -196,7 +197,7 @@ fun EventCard(
                     )
 
                     Button(
-                        onClick = {},
+                        onClick = onJoinClick,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = EventlyOrange
                         ),
