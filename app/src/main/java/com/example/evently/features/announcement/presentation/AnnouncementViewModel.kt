@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import android.util.Log
 
 class AnnouncementViewModel : ViewModel() {
     private val repository = AnnouncementRepository()
@@ -37,6 +38,12 @@ class AnnouncementViewModel : ViewModel() {
                 val eventList = repository.getEvents()
                 _events.value = eventList
 
+                Log.d("AnnouncementDebug", "Jumlah event: ${eventList.size}")
+
+                eventList.forEach {
+                    Log.d("AnnouncementDebug", "Event: ${it.id} - ${it.title}")
+                }
+
                 val dtoList = repository.getAnnouncements()
                 _announcements.value = dtoList.map { dto ->
                     Announcement(
@@ -53,7 +60,7 @@ class AnnouncementViewModel : ViewModel() {
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e("AnnouncementDebug", "Gagal memuat data", e)
             } finally {
                 _isLoading.value = false
             }

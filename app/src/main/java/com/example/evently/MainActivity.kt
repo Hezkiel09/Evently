@@ -226,6 +226,11 @@ fun NavGraphBuilder.announcementNavGraph(
     viewModel: AnnouncementViewModel
 ) {
     composable(Screen.AnnouncementFeed.route) {
+
+        LaunchedEffect(Unit) {
+            viewModel.loadData()
+        }
+
         val announcements by viewModel.announcements.collectAsState()
 
         AnnouncementFeedScreen(

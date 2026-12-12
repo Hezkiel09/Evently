@@ -22,7 +22,11 @@ class AnnouncementRepository {
 
     // READ: Get All Events (Untuk Dropdown Form)
     suspend fun getEvents(): List<EventDto> {
-        return eventClient.select().decodeList<EventDto>()
+        return eventClient.select(
+            columns = Columns.raw(
+                "id, title, location, organizer_id"
+            )
+        ).decodeList<EventDto>()
     }
 
     // INSERT: Create New Announcement
