@@ -18,31 +18,42 @@ import com.example.evently.core.auth.AuthRepository
 import com.example.evently.core.ui.EventlyTheme
 import com.example.evently.core.ui.components.EventlyNavItem
 
+// Authentication
 import com.example.evently.features.auth.presentation.AuthViewModel
 import com.example.evently.features.auth.presentation.ForgotPasswordScreen
 import com.example.evently.features.auth.presentation.LoginScreen
 import com.example.evently.features.auth.presentation.RegisterScreen
 import com.example.evently.features.auth.presentation.RoleSelectionScreen
 
+// Home & Event
 import com.example.evently.features.home.presentation.HomeScreen
 import com.example.evently.features.home.presentation.HomeViewModel
-
 import com.example.evently.features.crudevent.presentation.AddEditEventScreen
 import com.example.evently.features.crudevent.presentation.AddEditViewModel
 
+// Announcement
 import com.example.evently.features.announcement.presentation.AnnouncementViewModel
 import com.example.evently.features.announcement.presentation.screens.AnnouncementDetailScreen
 import com.example.evently.features.announcement.presentation.screens.AnnouncementFeedScreen
 import com.example.evently.features.announcement.presentation.screens.AnnouncementFormScreen
 
+// Ticket
 import com.example.evently.features.ticket.presentation.TicketFeatureRoute
 
+// Schedule / Timeline
+import com.example.evently.presentation.timeline.presentation.navigation.TimelineNavGraph
+import com.example.evently.presentation.timeline.presentation.ui.TimelineViewModel
+
+// Attendance & Certificate
 import com.example.evently.features.attendance.presentation.AttendanceListScreen
 import com.example.evently.features.attendance.presentation.CertificateDetailScreen
 import com.example.evently.features.attendance.presentation.CheckInFormScreen
 
 
-// Navigation Routes
+// ==========================================
+// NAVIGATION ROUTES
+// ==========================================
+
 sealed class Screen(val route: String) {
 
     // Authentication
@@ -57,6 +68,9 @@ sealed class Screen(val route: String) {
 
     // Ticket
     object Ticket : Screen("ticket_feature")
+
+    // Schedule
+    object Schedule : Screen("schedule")
 
     // Announcement
     object AnnouncementFeed : Screen("announcement_feed")
@@ -74,6 +88,10 @@ sealed class Screen(val route: String) {
 }
 
 
+// ==========================================
+// MAIN ACTIVITY
+// ==========================================
+
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,10 +104,12 @@ class MainActivity : ComponentActivity() {
 
                 val navController = rememberNavController()
 
+                // Shared ViewModels
                 val authViewModel: AuthViewModel = viewModel()
                 val announcementViewModel: AnnouncementViewModel = viewModel()
                 val homeViewModel: HomeViewModel = viewModel()
                 val addEditViewModel: AddEditViewModel = viewModel()
+                val timelineViewModel: TimelineViewModel = viewModel()
 
                 val isDebugBuild =
                     applicationInfo.flags and
@@ -110,17 +130,18 @@ class MainActivity : ComponentActivity() {
 
                     // Authentication
                     authNavGraph(
-                        navController,
-                        authViewModel,
-                        homeViewModel
+                        navController = navController,
+                        authViewModel = authViewModel,
+                        homeViewModel = homeViewModel
                     )
 
                     // Home & Event CRUD
                     catalogNavGraph(
-                        navController,
-                        homeViewModel,
-                        addEditViewModel,
-                        authViewModel
+                        navController = navController,
+                        homeViewModel = homeViewModel,
+                        addEditViewModel = addEditViewModel,
+                        authViewModel = authViewModel,
+                        timelineViewModel = timelineViewModel
                     )
 
                     // Ticket
@@ -128,10 +149,16 @@ class MainActivity : ComponentActivity() {
                         TicketFeatureRoute()
                     }
 
+                    // Schedule / Timeline
+                    scheduleNavGraph(
+                        navController = navController,
+                        viewModel = timelineViewModel
+                    )
+
                     // Announcement
                     announcementNavGraph(
-                        navController,
-                        announcementViewModel
+                        navController = navController,
+                        viewModel = announcementViewModel
                     )
 
                     // Attendance & Certificate
@@ -233,7 +260,8 @@ fun NavGraphBuilder.catalogNavGraph(
     navController: NavHostController,
     homeViewModel: HomeViewModel,
     addEditViewModel: AddEditViewModel,
-    authViewModel: AuthViewModel
+    authViewModel: AuthViewModel,
+    timelineViewModel: TimelineViewModel
 ) {
 
     composable(Screen.Home.route) {
@@ -264,6 +292,12 @@ fun NavGraphBuilder.catalogNavGraph(
                 navController.navigate(Screen.AddEditEvent.route)
             },
 
+            // Join Event -> Schedule
+            onJoinEventClick = { eventUiModel ->
+                timelineViewModel.loadTimelines(eventUiModel.id)
+                navController.navigate(Screen.Schedule.route)
+            },
+
             onLogoutClick = {
                 authViewModel.signOut {
                     navController.navigate(Screen.Login.route) {
@@ -279,7 +313,7 @@ fun NavGraphBuilder.catalogNavGraph(
                 when (navItem) {
 
                     EventlyNavItem.HOME -> {
-                        // Sudah berada di Home
+                        // Already on Home
                     }
 
                     EventlyNavItem.EXPLORE -> {
@@ -295,13 +329,14 @@ fun NavGraphBuilder.catalogNavGraph(
                     }
 
                     EventlyNavItem.PROFILE -> {
-                        // Profil dapat ditambahkan pada pengembangan berikutnya
+                        // Profile can be implemented later
                     }
                 }
             }
         )
     }
 
+    // Add / Edit Event
     composable(Screen.AddEditEvent.route) {
 
         AddEditEventScreen(
@@ -311,6 +346,24 @@ fun NavGraphBuilder.catalogNavGraph(
                 homeViewModel.refreshEvents()
                 navController.popBackStack()
             }
+        )
+    }
+}
+
+
+// ==========================================
+// SCHEDULE / TIMELINE NAVIGATION
+// ==========================================
+
+fun NavGraphBuilder.scheduleNavGraph(
+    navController: NavHostController,
+    viewModel: TimelineViewModel
+) {
+
+    composable(Screen.Schedule.route) {
+
+        TimelineNavGraph(
+            viewModel = viewModel
         )
     }
 }
@@ -416,17 +469,18 @@ fun NavGraphBuilder.announcementNavGraph(
                     }
 
                     EventlyNavItem.ANNOUNCEMENT -> {
-                        // Sudah berada di Announcement
+                        // Already on Announcement
                     }
 
                     EventlyNavItem.PROFILE -> {
-                        // Profil
+                        // Profile
                     }
                 }
             }
         )
     }
 
+    // Announcement Detail
     composable(Screen.AnnouncementDetail.route) {
 
         val selectedAnnouncement by
@@ -459,6 +513,7 @@ fun NavGraphBuilder.announcementNavGraph(
         }
     }
 
+    // Announcement Form
     composable(Screen.AnnouncementForm.route) {
 
         val selectedAnnouncement by
