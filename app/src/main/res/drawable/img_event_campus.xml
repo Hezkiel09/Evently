@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Background -->
+    <path android:fillColor="#1E3A5F" android:pathData="M0,0h200v200H0z"/>
+    <!-- Podium -->
+    <path android:fillColor="#2563EB" android:pathData="M30,130h140v50H30z"/>
+    <path android:fillColor="#3B82F6" android:pathData="M60,110h80v70H60z"/>
+    <!-- Mic icon -->
+    <path android:fillColor="#F97316" android:pathData="M95,60 A10,10 0 1,1 105,60 L105,90 A10,10 0 1,1 95,90 Z"/>
+    <path android:fillColor="#F97316" android:pathData="M85,85 Q85,105 100,105 Q115,105 115,85" android:strokeColor="#F97316" android:strokeWidth="3"/>
+    <path android:fillColor="#F97316" android:pathData="M98,105h4v15h-4z"/>
+    <!-- Stars -->
+    <path android:fillColor="#FBBF24" android:pathData="M40,40l3,6l7,1l-5,5l1,7l-6,-3l-6,3l1,-7l-5,-5l7,-1z"/>
+    <path android:fillColor="#FBBF24" android:pathData="M160,50l2,4l5,1l-4,3l1,5l-4,-2l-4,2l1,-5l-4,-3l5,-1z"/>
+</vector>
