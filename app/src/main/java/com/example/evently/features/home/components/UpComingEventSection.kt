@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -85,21 +88,37 @@ fun UpComingEventSection(
         )
 
         // EVENT LIST
-        if (events.isEmpty()) {
-            Text("Belum ada event.", color = Color.Gray, fontSize = 13.sp)
-        }
-        events.forEach { event ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 600.dp)
+        ) {
+            if (events.isEmpty()) {
+                item {
+                    Text(
+                        text = "Belum ada event.",
+                        color = Color.Gray,
+                        fontSize = 13.sp
+                    )
+                }
+            } else {
+                items(
+                    items = events,
+                    key = { event -> event.id }
+                ) { event ->
 
-            EventCard(
-                event = event,
-                userRole = userRole,
-                onEditClick = { onEditEventClick(event) },
-                onDeleteClick = { onDeleteEventClick(event) }
-            )
+                    EventCard(
+                        event = event,
+                        userRole = userRole,
+                        onEditClick = { onEditEventClick(event) },
+                        onDeleteClick = { onDeleteEventClick(event) }
+                    )
 
-            Spacer(
-                modifier = Modifier.height(14.dp)
-            )
+                    Spacer(
+                        modifier = Modifier.height(14.dp)
+                    )
+                }
+            }
         }
     }
 }
