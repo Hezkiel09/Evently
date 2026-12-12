@@ -217,8 +217,7 @@ fun NavGraphBuilder.authNavGraph(
 
         ForgotPasswordScreen(
             viewModel = authViewModel,
-
-            onBackClick = {
+            onNavigateBack = {
                 navController.popBackStack()
             }
         )
